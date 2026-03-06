@@ -1,4 +1,5 @@
-﻿using System;
+﻿using lab3_RPM.FactoryMethodWPF;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -20,43 +21,35 @@ namespace lab3_RPM
     /// </summary>
     public partial class MainWindow : Window
     {
-        private CircleCreator currentCircleCreator;
-        private SquareCreator currentSquareCreator;
-        private TriangleCreator currentTriangleCreator;
+        private IFigureFactory currentFactory;
 
         public MainWindow()
         {
             InitializeComponent();
-            UpdateCreators("Красный");
+            UpdateFactory("Красный");
         }
 
         private void ColorComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (ColorComboBox.SelectedItem is ComboBoxItem selectedItem)
             {
-                UpdateCreators(selectedItem.Content.ToString());
+                UpdateFactory(selectedItem.Content.ToString());
                 ClearFigures();
             }
         }
 
-        private void UpdateCreators(string color)
+        private void UpdateFactory(string color)
         {
             switch (color)
             {
                 case "Красный":
-                    currentCircleCreator = new RedCircleCreator();
-                    currentSquareCreator = new RedSquareCreator();
-                    currentTriangleCreator = new RedTriangleCreator();
+                    currentFactory = new RedFactory();
                     break;
                 case "Синий":
-                    currentCircleCreator = new BlueCircleCreator();
-                    currentSquareCreator = new BlueSquareCreator();
-                    currentTriangleCreator = new BlueTriangleCreator();
+                    currentFactory = new BlueFactory();
                     break;
                 case "Зелёный":
-                    currentCircleCreator = new GreenCircleCreator();
-                    currentSquareCreator = new GreenSquareCreator();
-                    currentTriangleCreator = new GreenTriangleCreator();
+                    currentFactory = new GreenFactory();
                     break;
             }
         }
@@ -68,27 +61,27 @@ namespace lab3_RPM
 
         private void AddCircleButton_Click(object sender, RoutedEventArgs e)
         {
-            if (currentCircleCreator != null)
+            if (currentFactory != null)
             {
-                var circle = currentCircleCreator.CreateCircle();
+                var circle = currentFactory.CreateCircle();
                 FiguresPanel.Children.Add(circle.CreateUIElement());
             }
         }
 
         private void AddSquareButton_Click(object sender, RoutedEventArgs e)
         {
-            if (currentSquareCreator != null)
+            if (currentFactory != null)
             {
-                var square = currentSquareCreator.CreateSquare();
+                var square = currentFactory.CreateSquare();
                 FiguresPanel.Children.Add(square.CreateUIElement());
             }
         }
 
         private void AddTriangleButton_Click(object sender, RoutedEventArgs e)
         {
-            if (currentTriangleCreator != null)
+            if (currentFactory != null)
             {
-                var triangle = currentTriangleCreator.CreateTriangle();
+                var triangle = currentFactory.CreateTriangle();
                 FiguresPanel.Children.Add(triangle.CreateUIElement());
             }
         }
